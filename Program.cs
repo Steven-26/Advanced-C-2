@@ -38,3 +38,18 @@ foreach (var p in affordableClothing)
     Console.WriteLine($"{p.Name} - ${p.Price}");
 
 #endregion
+#region Task 3
+
+
+static void PrintReport(List<Product> products, Action<Product> print)
+{
+    foreach (var product in products)
+        print(product);
+}
+
+PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
+
+PrintReport(catalog, p => Console.WriteLine(
+    $"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}"));
+
+#endregion
