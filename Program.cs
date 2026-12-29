@@ -51,5 +51,34 @@ PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
 
 PrintReport(catalog, p => Console.WriteLine(
     $"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}"));
+// Task 3.2: 
+static List<TResult> TransformProducts<TResult>(List<Product> products, Func<Product, TResult> transform)
+{
+    List<TResult> result = new();
+    foreach (var product in products)
+        result.Add(transform(product));
+    return result;
+}
 
+var summaryList = TransformProducts(catalog, p => $"{p.Name} (${p.Price})");
+foreach (var item in summaryList)
+    Console.WriteLine(item);
+
+var priceLabels = TransformProducts(catalog, p => $"{p.Name}: {(p.Price > 100 ? "Expensive!" : "Affordable")}");
+foreach (var label in priceLabels)
+    Console.WriteLine(label);
 #endregion
+// Task 3.3
+static List<Product> FilterProducts(List<Product> products, Predicate<Product> match)
+{
+    List<Product> result = new();
+    foreach (var product in products)
+        if (match(product))
+            result.Add(product);
+    return result;
+}
+
+var lowStock = FilterProducts(catalog, p => p.Stock < 20);
+foreach (var item in lowStock)
+    Console.WriteLine($"[LOW STOCK] {item.Name}: only {item.Stock} left!");
+
